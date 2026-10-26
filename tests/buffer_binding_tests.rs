@@ -158,7 +158,10 @@ fn short_writes_are_rejected_and_the_buffer_is_zero_filled() {
 
     assert_eq!(fixture.center_pixel(), TRANSPARENT);
     let results = results.lock().expect("results").clone();
-    assert!(!results.is_empty());
+    assert_ne!(
+        results,
+        [] as [std::result::Result<(), std::string::String>; 0]
+    );
     for result in &results {
         let message = result
             .as_ref()
@@ -210,7 +213,10 @@ fn empty_writes_are_rejected() {
 
     assert_eq!(fixture.center_pixel(), TRANSPARENT);
     let results = results.lock().expect("results").clone();
-    assert!(!results.is_empty());
+    assert_ne!(
+        results,
+        [] as [std::result::Result<(), std::string::String>; 0]
+    );
     assert!(results.iter().all(Result::is_err));
 }
 
@@ -308,7 +314,10 @@ fn writes_beyond_the_device_limit_are_rejected_without_reading() {
     unsafe { libc::munmap(mapping, length) };
 
     let results = results.lock().expect("results").clone();
-    assert!(!results.is_empty());
+    assert_ne!(
+        results,
+        [] as [std::result::Result<(), std::string::String>; 0]
+    );
     for result in &results {
         let message = result
             .as_ref()

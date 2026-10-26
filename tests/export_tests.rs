@@ -37,7 +37,7 @@ fn write_to_url_reports_a_failed_write_even_when_the_path_exists() {
     let result = scene.write_to_url(&occupied, None);
     fs::remove_dir_all(&occupied).expect("cleanup");
     let error = result.expect_err("a directory at the target path must not count as a write");
-    assert!(!error.to_string().is_empty());
+    assert_ne!(error.to_string(), "");
 }
 
 #[test]

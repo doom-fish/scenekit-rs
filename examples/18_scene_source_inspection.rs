@@ -12,7 +12,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         SceneSourceStatus::from_raw(16),
         Some(SceneSourceStatus::Complete)
     );
-    assert!(!scene_source::scene_source_animation_import_policy_play().is_empty());
+    assert_ne!(
+        scene_source::scene_source_animation_import_policy_play(),
+        ""
+    );
     println!(
         "✅ loaded scene source ({} geometry identifiers)",
         geometry_ids.len()

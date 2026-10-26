@@ -16,9 +16,12 @@ fn test_scene_source_loads_obj_from_url_and_data() {
         SceneSourceStatus::from_raw(16),
         Some(SceneSourceStatus::Complete)
     );
-    assert!(!scene_source::scene_source_asset_up_axis_key().is_empty());
-    assert!(!scene_source::scene_source_animation_import_policy_play().is_empty());
-    assert!(!scene_source::detailed_errors_key().is_empty());
+    assert_ne!(scene_source::scene_source_asset_up_axis_key(), "");
+    assert_ne!(
+        scene_source::scene_source_animation_import_policy_play(),
+        ""
+    );
+    assert_ne!(scene_source::detailed_errors_key(), "");
 
     let scene_source_from_data = SceneSource::from_data(include_bytes!("fixtures/triangle.obj"))
         .expect("scene source from data");

@@ -32,8 +32,8 @@ fn test_physics_world_properties_and_delegate_round_trip() {
     assert_eq!(world.gravity(), Vector3::new(0.0, -4.9, 0.0));
     assert!((world.speed() - 0.5).abs() < f64::EPSILON);
     assert!((world.time_step() - (1.0 / 120.0)).abs() < f64::EPSILON);
-    assert!(!physics_world::physics_test_search_mode_any().is_empty());
-    assert!(!physics_world::physics_test_collision_bit_mask_key().is_empty());
+    assert_ne!(physics_world::physics_test_search_mode_any(), "");
+    assert_ne!(physics_world::physics_test_collision_bit_mask_key(), "");
 
     let body_a = PhysicsBody::dynamic_body().expect("body a");
     let body_b = PhysicsBody::dynamic_body().expect("body b");

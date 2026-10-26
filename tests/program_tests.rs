@@ -41,8 +41,8 @@ fn test_program_area_round_trip() {
         program.semantic_for_symbol("a_texcoord").as_deref(),
         Some("TEXCOORD0")
     );
-    assert!(!program::program_mapping_channel_key().is_empty());
-    assert!(!program::shader_modifier_entry_point_surface().is_empty());
+    assert_ne!(program::program_mapping_channel_key(), "");
+    assert_ne!(program::shader_modifier_entry_point_surface(), "");
 
     let delegate_errors = Arc::new(Mutex::new(Vec::new()));
     let delegate = ProgramDelegate::new({
