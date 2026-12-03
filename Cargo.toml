@@ -9,7 +9,7 @@ description = "Safe Rust bindings for Apple's SceneKit framework — scenes, nod
 authors = ["Per Johansson <per@doom.fish>"]
 keywords = ["scenekit", "3d", "metal", "macos", "apple"]
 categories = ["api-bindings", "graphics", "os::macos-apis"]
-rust-version = "1.82"
+rust-version = "1.83"
 readme = "README.md"
 build = "build.rs"
 include = [
@@ -44,8 +44,8 @@ cargo-clippy = []
 [dependencies]
 libc = "0.2"
 apple-metal = { path = "../apple-metal-rs", version = ">=0.10, <0.11" }
-apple-cf = { path = "../apple-cf-rs", version = ">=0.11, <0.12" }
-doom-fish-utils = { path = "../doom-fish-utils", version = ">=0.4.1, <0.5" }
+apple-cf = { path = "../apple-cf-rs", version = "0.12.0" }
+doom-fish-utils = { path = "../doom-fish-utils", version = "0.5.0" }
 
 [package.metadata.docs.rs]
 all-features = true

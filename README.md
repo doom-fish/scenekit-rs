@@ -29,7 +29,7 @@ after you set it.
 scenekit-rs = "0.3"
 ```
 
-The library is imported as `scenekit`. It needs macOS 11 or later, Rust 1.82 or later, and the Xcode command-line tools (the build compiles a Swift bridge).
+The library is imported as `scenekit`. It needs macOS 11 or later, Rust 1.83 or later, and the Xcode command-line tools (the build compiles a Swift bridge).
 
 ## Quick start
 

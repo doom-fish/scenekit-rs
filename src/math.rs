@@ -34,7 +34,7 @@ impl Vector3 {
 
     /// Returns a mutable pointer to the first of the three `f32` components.
     #[must_use]
-    pub fn as_mut_ptr(&mut self) -> *mut f32 {
+    pub const fn as_mut_ptr(&mut self) -> *mut f32 {
         &raw mut self.x
     }
 }
@@ -68,7 +68,7 @@ impl Vector4 {
 
     /// Returns a mutable pointer to the first of the four `f32` components.
     #[must_use]
-    pub fn as_mut_ptr(&mut self) -> *mut f32 {
+    pub const fn as_mut_ptr(&mut self) -> *mut f32 {
         &raw mut self.x
     }
 }
@@ -109,7 +109,7 @@ impl Matrix4 {
 
     /// Returns a mutable pointer to the first of the sixteen `f32` elements.
     #[must_use]
-    pub fn as_mut_ptr(&mut self) -> *mut f32 {
+    pub const fn as_mut_ptr(&mut self) -> *mut f32 {
         self.elements.as_mut_ptr()
     }
 }
